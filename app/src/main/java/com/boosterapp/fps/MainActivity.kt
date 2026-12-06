@@ -86,7 +86,7 @@ class MainActivity : AppCompatActivity() {
         gameIcon.setImageDrawable(iconDrawable)
         gameHeader.addView(gameIcon, LinearLayout.LayoutParams(48, 48))
         gameHeader.addView(TextView(this).apply {
-            text = "  FPS BOOSTER V2  •  GAME ASSISTANT"
+            text = "  NIKHIL GAME BOOSTER  •  GAME ASSISTANT"
             textSize = 15f
             setTextColor(resources.getColor(R.color.textWhite))
         }, LinearLayout.LayoutParams(-1, -2))
