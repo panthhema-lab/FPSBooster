@@ -126,7 +126,7 @@ class MainActivity : AppCompatActivity() {
 
         val systemRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         systemRow.addView(makeButton("Wi-Fi Settings") { openSystemSettings(Settings.ACTION_WIFI_SETTINGS) }, weightParams())
-        systemRow.addView(makeButton("Notifications") { openSystemSettings(Settings.ACTION_NOTIFICATION_SETTINGS) }, weightParams())
+        systemRow.addView(makeButton("Notifications") { openSystemSettings("android.settings.NOTIFICATION_SETTINGS") }, weightParams())
         panel.addView(systemRow)
 
         val gameAssistRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
