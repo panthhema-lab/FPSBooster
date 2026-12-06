@@ -166,7 +166,7 @@ class FloatingGamePanelService : Service() {
             manager.createNotificationChannel(NotificationChannel("game_overlay", "Game overlay", NotificationManager.IMPORTANCE_LOW))
         }
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0))
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "game_overlay") else Notification.Builder(this)
         return builder.setSmallIcon(R.drawable.ic_launcher).setContentTitle("FPSBooster Game Panel")
             .setContentText("Floating gaming controls are active").setContentIntent(open).build()
