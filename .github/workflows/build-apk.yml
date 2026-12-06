@@ -1,8 +1,8 @@
-name: Build APK
+name: Build FPSBooster V2 APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, v2 ]
   workflow_dispatch: {}
 
 permissions:
@@ -14,13 +14,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Configure Android SDK tools
         shell: bash
         run: |
@@ -32,25 +30,20 @@ jobs:
           fi
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
-
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
-
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
-
-      - name: Upload APK
+      - name: Upload V2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: FPSBooster-v1.2-debug-apk
+          name: FPSBooster-V2-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
