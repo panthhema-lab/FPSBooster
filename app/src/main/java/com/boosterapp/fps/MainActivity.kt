@@ -5,8 +5,10 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -73,6 +75,21 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(0, 8, 0, 8)
         }
+        val gameHeader = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+        val gameIcon = ImageView(this)
+        val iconDrawable = try {
+            packageManager.getApplicationIcon("com.dts.freefireth")
+        } catch (_: Exception) {
+            resources.getDrawable(R.drawable.ic_launcher)
+        }
+        gameIcon.setImageDrawable(iconDrawable)
+        gameHeader.addView(gameIcon, LinearLayout.LayoutParams(48, 48))
+        gameHeader.addView(TextView(this).apply {
+            text = "  FPS BOOSTER V2  •  GAME ASSISTANT"
+            textSize = 15f
+            setTextColor(resources.getColor(R.color.textWhite))
+        }, LinearLayout.LayoutParams(-1, -2))
+        panel.addView(gameHeader)
         batteryInfo = TextView(this).apply {
             textSize = 13f
             setTextColor(resources.getColor(R.color.textGray))
@@ -106,6 +123,21 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Quick Settings panel se Screenshot ya Screen Record use karein.", Toast.LENGTH_LONG).show()
         }, weightParams())
         panel.addView(tools)
+
+        val systemRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        systemRow.addView(makeButton("Wi-Fi Settings") { openSystemSettings(Settings.ACTION_WIFI_SETTINGS) }, weightParams())
+        systemRow.addView(makeButton("Notifications") { openSystemSettings(Settings.ACTION_NOTIFICATION_SETTINGS) }, weightParams())
+        panel.addView(systemRow)
+
+        val gameAssistRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        gameAssistRow.addView(makeButton("Auto-Rotate") {
+            Toast.makeText(this, "Quick Settings mein Auto-rotate toggle karein (orientation lock).", Toast.LENGTH_LONG).show()
+        }, weightParams())
+        gameAssistRow.addView(makeButton("Graphics / Touch") {
+            Toast.makeText(this, "Game ke Settings mein Graphics/FPS aur Controls adjust karein; Android app touch sampling change nahi kar sakta.", Toast.LENGTH_LONG).show()
+            BoosterUtils.openDisplaySettings(this)
+        }, weightParams())
+        panel.addView(gameAssistRow)
         val root = binding.root
         val position = root.indexOfChild(binding.buttonBoost)
         root.addView(panel, if (position >= 0) position + 1 else 2)
@@ -120,6 +152,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun weightParams() = LinearLayout.LayoutParams(0, 46, 1f).apply {
         setMargins(2, 2, 2, 2)
+    }
+
+    private fun openSystemSettings(action: String) {
+        try {
+            startActivity(Intent(action))
+        } catch (_: Exception) {
+            Toast.makeText(this, "Settings screen unavailable on this Android version.", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun updateBatteryInfo() {
