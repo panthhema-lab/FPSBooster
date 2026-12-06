@@ -2,6 +2,7 @@ package com.boosterapp.fps
 
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -138,9 +139,21 @@ class MainActivity : AppCompatActivity() {
             BoosterUtils.openDisplaySettings(this)
         }, weightParams())
         panel.addView(gameAssistRow)
+        panel.addView(makeButton("Start Floating Game Panel") { startFloatingPanel() }, LinearLayout.LayoutParams(-1, 50))
         val root = binding.root
         val position = root.indexOfChild(binding.buttonBoost)
         root.addView(panel, if (position >= 0) position + 1 else 2)
+    }
+
+    private fun startFloatingPanel() {
+        if (!Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "Floating panel ke liye Display over other apps permission allow karein", Toast.LENGTH_LONG).show()
+            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            return
+        }
+        val serviceIntent = Intent(this, FloatingGamePanelService::class.java)
+        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(serviceIntent) else startService(serviceIntent)
+        Toast.makeText(this, "Floating Game Panel started — game open karke panel drag karein", Toast.LENGTH_LONG).show()
     }
 
     private fun makeButton(label: String, action: () -> Unit) = Button(this).apply {
