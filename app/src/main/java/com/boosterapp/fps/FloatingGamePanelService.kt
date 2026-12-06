@@ -65,7 +65,7 @@ class FloatingGamePanelService : Service() {
             setPadding(0, 0, 0, dp(7))
         }
         val title = TextView(this).apply {
-            text = "GAME SPACE  •  V2"
+            text = "NIKHIL GAME  •  V2"
             textSize = 13f
             setTextColor(0xFFFFFFFF.toInt())
             typeface = android.graphics.Typeface.DEFAULT_BOLD
@@ -168,8 +168,8 @@ class FloatingGamePanelService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0))
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "game_overlay") else Notification.Builder(this)
-        return builder.setSmallIcon(R.drawable.ic_launcher).setContentTitle("FPSBooster Game Panel")
-            .setContentText("Floating gaming controls are active").setContentIntent(open).build()
+        return builder.setSmallIcon(R.drawable.ic_launcher).setContentTitle("Nikhil Game Booster")
+            .setContentText("Nikhil floating game panel is active").setContentIntent(open).build()
     }
 
     private fun rounded(color: Int, stroke: Int, strokeWidth: Int, radius: Int) = GradientDrawable().apply {
