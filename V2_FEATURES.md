@@ -9,6 +9,9 @@ Android app version 2.0, minimum Android 7.0 (API 24), designed to remain compat
 - Free Fire / Free Fire MAX launch shortcut
 - RAM usage and battery percentage/temperature dashboard
 - Best-effort network reachability/ping test (may be blocked by Android or carrier)
+- Draggable Red Core floating in-game panel (requires Android 'Display over other apps' permission)
+- Floating panel shows battery percentage/temperature, free RAM and display refresh rate; real game FPS/CPU/GPU metrics are not exposed to normal apps
+- Floating panel boost and display-settings controls
 - Display/touch settings shortcut
 - Screenshot and screen recording guidance through Android Quick Settings
 - Existing installed-app list and safe background app management
