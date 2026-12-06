@@ -1,45 +1,55 @@
-# FPS Booster (Android App)
+# FPS Booster v1.2 (Android Game Assistant)
 
-## Ye app kya karti hai
-- 📋 Installed apps ki list dikhati hai, games ko "GAME" tag ke saath highlight karti hai
-- ⚡ **Boost Now**: background me chal rahe apps ko close karti hai (RAM free karne ke liye), protected apps ko chhod kar
-- 🌙 **Game Mode**: Do Not Disturb on karti hai taaki gaming ke time calls/notifications distract na karein
-- 📊 RAM usage ka live status dikhati hai
+## Features
+- Installed-app list; apps categorized as games when Android reports the game category
+- **Boost Now** sends background-process cleanup requests for eligible apps and skips protected/system packages
+- **Game Mode** uses Android Do Not Disturb priority mode after the user grants DND access
+- RAM availability display
+- Shortcuts to Display, Battery Saver and Developer Options
 
-## ⚠️ Sach mein samajh lein
-Bina **root** ke koi bhi Android app GPU clock speed, CPU governor, ya game ke internal FPS ko directly change nahi kar sakta. Play Store ke 90% "FPS Booster / Game Booster" apps yehi karte hain jo ye app kar rahi hai — background apps band karna aur notifications silent karna. Isse device thoda responsive lag sakta hai, lekin ye "guaranteed FPS increase" nahi hai.
+## Compatibility
+- Minimum Android: 7.0 (API 24)
+- Tested build target: Android 8.1 (OPPO CPH1809) is supported by the minimum SDK
+- Build uses JDK 17, Android SDK 34 and Gradle 8.7
 
-## Build kaise karein
-1. [Android Studio](https://developer.android.com/studio) install karein (latest version)
-2. Ye poora `FPSBooster` folder open karein: **File → Open**
-3. Gradle sync hone dein (pehli baar internet chahiye, dependencies download hongi)
-4. Ek Android phone/emulator connect karein (minimum Android 7.0 / API 24)
-5. ▶️ Run button dabayein
+## Important performance note
+This is a system-settings and background-process assistant, not a guaranteed FPS unlocker. A normal non-root Android app cannot directly set GPU clocks, CPU governor, game-internal FPS, or bypass a game's frame-rate limits. Android/OEM may ignore process cleanup requests, and reclaimed RAM is not guaranteed to improve FPS. No game files are modified.
 
-## Permissions jo app maangegi
-- **Kill background processes** — auto-granted, kuch karne ki zarurat nahi
-- **Do Not Disturb access** — Game Mode on karte waqt ek Settings screen khulegi, wahan allow karna hoga
-- **Query all packages** — sirf sideload/personal use ke liye theek hai; Play Store pe publish karna ho to isko replace karna padega (README ke neeche note dekhein)
+## Get the APK without a PC
+GitHub Actions builds a debug APK whenever code is pushed to `main`.
 
-## Play Store pe publish karne se pehle
-`QUERY_ALL_PACKAGES` permission Google Play review me restrict hai. Agar publish karna ho to `AndroidManifest.xml` me:
-```xml
-<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
-```
-ko hata kar iski jagah `<queries>` tag use karke sirf specific intent categories query karein.
+1. Open the repository: https://github.com/panthhema-lab/FPSBooster
+2. Tap **Actions** → **Build APK** and open the latest successful run.
+3. Under **Artifacts**, download `FPSBooster-v1.2-debug-apk`.
+4. Extract the ZIP and install `app-debug.apk` on your Android phone.
+5. If Android asks, allow your browser/file manager to install unknown apps for this install.
+
+You can also open **Actions → Build APK → Run workflow** to start a build manually.
+
+## Permissions
+- `KILL_BACKGROUND_PROCESSES`: Android permission for requesting background-process cleanup
+- `ACCESS_NOTIFICATION_POLICY`: user-granted DND access for Game Mode
+- `QUERY_ALL_PACKAGES`: used to list installed apps for personal/sideload use; Google Play restricts this permission, so review it before Play Store publishing
+
+## Build locally
+1. Open the repository in Android Studio.
+2. Sync Gradle.
+3. Connect an Android device or start an emulator.
+4. Run the `app` configuration.
 
 ## Project structure
 ```
 FPSBooster/
+├── .github/workflows/build-apk.yml
 ├── app/
 │   └── src/main/
 │       ├── java/com/boosterapp/fps/
-│       │   ├── MainActivity.kt      -> Main screen logic
-│       │   ├── BoosterUtils.kt      -> Boost/RAM/DND logic
-│       │   ├── AppInfo.kt           -> Data model
-│       │   └── AppListAdapter.kt    -> RecyclerView adapter
-│       ├── res/layout/               -> UI screens
-│       ├── res/values/               -> Colors, strings, theme
+│       │   ├── MainActivity.kt
+│       │   ├── BoosterUtils.kt
+│       │   ├── AppInfo.kt
+│       │   └── AppListAdapter.kt
+│       ├── res/layout/
+│       ├── res/values/
 │       └── AndroidManifest.xml
 ├── build.gradle.kts
 └── settings.gradle.kts
