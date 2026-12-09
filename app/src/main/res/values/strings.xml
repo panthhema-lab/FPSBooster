@@ -1,12 +1,11 @@
 <resources>
-    <string name="app_name">FPS Booster</string>
+    <string name="app_name">Nikhil Game Booster V2</string>
     <string name="boost_now">⚡ BOOST GAME</string>
     <string name="ram_status_placeholder">--</string>
     <string name="game_mode_label">Game Mode (Do Not Disturb)</string>
-    <string name="apps_list_title">MY GAMES &amp; APPS</string>
+    <string name="apps_list_title">MY GAMES</string>
     <string name="game_tag">GAME</string>
     <string name="protect_label">Protect</string>
-
     <string name="shortcuts_title">QUICK SETTINGS</string>
     <string name="shortcuts_subtitle">Open device performance settings</string>
     <string name="shortcut_display">Display</string>
