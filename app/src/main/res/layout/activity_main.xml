@@ -203,7 +203,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="TUNING & DISPLAY"
+                android:text="TUNING &amp; DISPLAY"
                 android:textColor="@color/textWhite"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -212,7 +212,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="GPU presets / MSAA • Energy Cube touch & color • full screen / aspect ratio • split view • X Gravity controller • shoulder trigger mapping"
+                android:text="GPU presets / MSAA • Energy Cube touch &amp; color • full screen / aspect ratio • split view • X Gravity controller • shoulder trigger mapping"
                 android:textColor="@color/textGray"
                 android:textSize="10sp" />
 
