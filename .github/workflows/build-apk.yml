@@ -1,8 +1,8 @@
-name: Build FPSBooster V2 APK
+name: Build Nikhil Game Booster V2 APK
 
 on:
   push:
-    branches: [ v2 ]
+    branches: [ nikhil-game-booster-v2 ]
   workflow_dispatch: {}
 
 permissions:
@@ -43,7 +43,7 @@ jobs:
       - name: Upload V2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: FPSBooster-V2-debug-apk
+          name: Nikhil-Game-Booster-V2-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
