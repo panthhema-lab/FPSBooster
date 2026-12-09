@@ -1,12 +1,12 @@
 <resources>
-    <color name="backgroundDark">#0A0B0F</color>
-    <color name="accentGreen">#FF343F</color>
-    <color name="accentRed">#FF343F</color>
-    <color name="accentRedDark">#B80D20</color>
-    <color name="textWhite">#FFF9FA</color>
-    <color name="textGray">#9B9DA7</color>
-    <color name="cardDark">#15171D</color>
-    <color name="cardStroke">#2A2D36</color>
-    <color name="shortcutDark">#1D2028</color>
-    <color name="accentBlue">#FF5963</color>
+    <color name="backgroundDark">#101018</color>
+    <color name="accentGreen">#8A2BE2</color>
+    <color name="accentRed">#8A2BE2</color>
+    <color name="accentRedDark">#5B12B8</color>
+    <color name="textWhite">#FFF9FF</color>
+    <color name="textGray">#B9B4C7</color>
+    <color name="cardDark">#1B1925</color>
+    <color name="cardStroke">#3A304B</color>
+    <color name="shortcutDark">#241D31</color>
+    <color name="accentBlue">#B66CFF</color>
 </resources>
