@@ -1,56 +1,38 @@
-# FPS Booster v1.2 (Android Game Assistant)
+# Nikhil Game Booster V2
 
-## Features
-- Installed-app list; apps categorized as games when Android reports the game category
-- **Boost Now** sends background-process cleanup requests for eligible apps and skips protected/system packages
-- **Game Mode** uses Android Do Not Disturb priority mode after the user grants DND access
+A REDMAGIC-inspired gaming dashboard concept branded for Nikhil Game Booster V2, based on the existing FPSBooster Android project.
+
+## Current functions
+- Installed-app/game list
+- Boost Now requests Android background-process cleanup for eligible apps
+- Game Mode uses Android Do Not Disturb after user permission
 - RAM availability display
 - Shortcuts to Display, Battery Saver and Developer Options
 
-## Compatibility
-- Minimum Android: 7.0 (API 24)
-- Tested build target: Android 8.1 (OPPO CPH1809) is supported by the minimum SDK
+## V2 dashboard sections
+- Game Space Center feature overview
+- GPU tuning / Energy Cube overview
+- Display, split-view, X Gravity controller and shoulder-trigger overview
+- Updated Nikhil V2 name, dashboard styling and launcher icon
+
+## Compatibility and honest limitations
+- Minimum Android: 7.0 (API 24); OPPO CPH1809 / Android 8.1 meets the minimum SDK
 - Build uses JDK 17, Android SDK 34 and Gradle 8.7
+- This is a non-root Android app. The new Game Space / GPU / X Gravity / trigger items are currently UI roadmap/overview sections, not device-level implementations. REDMAGIC-only hardware features, GPU clock changes, game FPS unlocking, system-wide touch remapping and external display modes require OEM/system support or privileged APIs that a normal app cannot grant itself.
+- Boost requests do not guarantee improved FPS; Android or the OEM may ignore process cleanup. No game files are modified.
 
-## Important performance note
-This is a system-settings and background-process assistant, not a guaranteed FPS unlocker. A normal non-root Android app cannot directly set GPU clocks, CPU governor, game-internal FPS, or bypass a game's frame-rate limits. Android/OEM may ignore process cleanup requests, and reclaimed RAM is not guaranteed to improve FPS. No game files are modified.
+## Build APK from phone
+1. Open this repository on GitHub.
+2. Go to **Actions** and select **Build Nikhil Game Booster V2 APK**.
+3. Open the latest successful run and download the `Nikhil-Game-Booster-V2-debug-apk` artifact.
+4. Extract the ZIP and install `app-debug.apk`. Android may ask you to allow your file manager/browser to install this APK.
 
-## Get the APK without a PC
-GitHub Actions builds a debug APK whenever code is pushed to `main`.
-
-1. Open the repository: https://github.com/panthhema-lab/FPSBooster
-2. Tap **Actions** → **Build APK** and open the latest successful run.
-3. Under **Artifacts**, download `FPSBooster-v1.2-debug-apk`.
-4. Extract the ZIP and install `app-debug.apk` on your Android phone.
-5. If Android asks, allow your browser/file manager to install unknown apps for this install.
-
-You can also open **Actions → Build APK → Run workflow** to start a build manually.
+The workflow runs on pushes to the `nikhil-game-booster-v2` branch and can also be started manually.
 
 ## Permissions
-- `KILL_BACKGROUND_PROCESSES`: Android permission for requesting background-process cleanup
+- `KILL_BACKGROUND_PROCESSES`: request background process cleanup
 - `ACCESS_NOTIFICATION_POLICY`: user-granted DND access for Game Mode
-- `QUERY_ALL_PACKAGES`: used to list installed apps for personal/sideload use; Google Play restricts this permission, so review it before Play Store publishing
+- `QUERY_ALL_PACKAGES`: list installed apps for personal/sideload use; review before Play Store publishing
 
-## Build locally
-1. Open the repository in Android Studio.
-2. Sync Gradle.
-3. Connect an Android device or start an emulator.
-4. Run the `app` configuration.
-
-## Project structure
-```
-FPSBooster/
-├── .github/workflows/build-apk.yml
-├── app/
-│   └── src/main/
-│       ├── java/com/boosterapp/fps/
-│       │   ├── MainActivity.kt
-│       │   ├── BoosterUtils.kt
-│       │   ├── AppInfo.kt
-│       │   └── AppListAdapter.kt
-│       ├── res/layout/
-│       ├── res/values/
-│       └── AndroidManifest.xml
-├── build.gradle.kts
-└── settings.gradle.kts
-```
+## Project
+Native Kotlin Android app. Package ID remains `com.boosterapp.fps` to preserve the existing app identity; the visible app name and launcher mark are updated for V2.
