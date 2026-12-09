@@ -1,6 +1,10 @@
 package com.boosterapp.fps
 
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import android.os.Build
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -23,6 +27,17 @@ class MainActivity : AppCompatActivity() {
         binding.recyclerApps.adapter = adapter
 
         updateRamDisplay()
+
+        binding.buttonFloatingPanel.setOnClickListener {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
+                val permissionIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+                startActivity(permissionIntent)
+                Toast.makeText(this, "Allow display over other apps, then tap Floating Panel again", Toast.LENGTH_LONG).show()
+            } else {
+                startService(Intent(this, FloatingPanelService::class.java))
+                Toast.makeText(this, "Floating Game Panel enabled", Toast.LENGTH_SHORT).show()
+            }
+        }
 
         binding.buttonBoost.setOnClickListener {
             runBoost(apps)
