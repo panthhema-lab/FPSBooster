@@ -6,6 +6,7 @@ import android.net.Uri
 import android.provider.Settings
 import android.os.Build
 import android.widget.Toast
+import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.boosterapp.fps.databinding.ActivityMainBinding
@@ -61,6 +62,22 @@ class MainActivity : AppCompatActivity() {
                 if (isChecked) "Game Mode ON — notifications silent" else "Game Mode OFF",
                 Toast.LENGTH_SHORT
             ).show()
+        }
+
+        binding.switchPerformanceMode.setOnCheckedChangeListener { _, enabled ->
+            if (enabled) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                val params = window.attributes
+                params.screenBrightness = 1.0f
+                window.attributes = params
+                Toast.makeText(this, "Performance Mode ON — screen awake, brightness high", Toast.LENGTH_LONG).show()
+            } else {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                val params = window.attributes
+                params.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                window.attributes = params
+                Toast.makeText(this, "Performance Mode OFF", Toast.LENGTH_SHORT).show()
+            }
         }
 
         binding.buttonShortcutDisplay.setOnClickListener {
