@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">FPS Booster</string>
+    <string name="app_name">Nikhil Game Booster</string>
     <string name="boost_now">⚡ BOOST GAME</string>
     <string name="ram_status_placeholder">--</string>
     <string name="game_mode_label">Game Mode (Do Not Disturb)</string>
