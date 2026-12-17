@@ -3,7 +3,7 @@ android {
     namespace 'com.nikhil.gamebooster'
     compileSdk 34
     defaultConfig {
-        applicationId 'com.nikhil.gamebooster'
+        applicationId 'com.nikhil.gameboosterv2'
         minSdk 21
         targetSdk 28
         versionCode 2
